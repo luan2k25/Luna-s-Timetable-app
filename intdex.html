@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thời Khóa Biểu</title>
+    <link rel = "stylesheet" href = "css/style.css">
+
+
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 Thời Khóa Biểu</h1>
+            <div class="header-controls">
+                <button class="btn btn-primary" id="addSubjectBtn">
+                    <span>➕</span> Thêm môn học
+                </button>
+                <button class="theme-toggle" id="themeToggle">🌙</button>
+            </div>
+        </header>
+
+        <div class="timetable-wrapper">
+            <div class="timetable-scroll">
+                <div class="timetable" id="timetable"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal thêm/sửa môn học -->
+    <div class="modal" id="subjectModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" id="modalTitle">Thêm môn học</h2>
+                <button class="close-btn" id="closeModal">&times;</button>
+            </div>
+            <form id="subjectForm">
+                <input type="hidden" id="subjectId">
+
+                <div class="form-group">
+                    <label for="subjectName">Tên môn học *</label>
+                    <input type="text" id="subjectName" required placeholder="Ví dụ: Toán">
+                </div>
+
+                <div class="form-group">
+                    <label for="subjectDay">Thứ *</label>
+                    <select id="subjectDay" required>
+                        <option value="Monday">Thứ 2</option>
+                        <option value="Tuesday">Thứ 3</option>
+                        <option value="Wednesday">Thứ 4</option>
+                        <option value="Thursday">Thứ 5</option>
+                        <option value="Friday">Thứ 6</option>
+                        <option value="Saturday">Thứ 7</option>
+                        <option value="Sunday">Chủ nhật</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="startTime">Giờ bắt đầu *</label>
+                    <input type="time" id="startTime" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="endTime">Giờ kết thúc *</label>
+                    <input type="time" id="endTime" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="subjectRoom">Phòng học</label>
+                    <input type="text" id="subjectRoom" placeholder="Ví dụ: A101">
+                </div>
+
+                <div class="form-group">
+                    <label>Màu sắc *</label>
+                    <div class="color-picker-group" id="colorPicker"></div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary" id="saveBtn">Lưu</button>
+                    <button type="button" class="btn btn-danger" id="deleteBtn" style="display: none;">Xóa</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal xác nhận xóa -->
+    <div class="modal" id="confirmModal">
+        <div class="modal-content confirm-modal">
+            <h2 class="modal-title">Xác nhận xóa</h2>
+            <p>Bạn có chắc chắn muốn xóa môn học này?</p>
+            <div class="confirm-actions">
+                <button class="btn btn-danger" id="confirmDelete">Xóa</button>
+                <button class="btn btn-secondary" id="cancelDelete">Hủy</button>
+            </div>
+        </div>
+    </div>
+    <script src = "js/app.js"></script>
+
+</body>
+
+</html>
