@@ -1,29 +1,11 @@
         // Dữ liệu mặc định
         const TIME_SLOTS = [
-            '00:00 - 01:00',
-            '01:00 - 02:00',
-            '02:00 - 03:00',
-            '03:00 - 04:00',
-            '04:00 - 05:00',
-            '05:00 - 06:00',
-            '06:00 - 07:00',
-            '07:00 - 08:00',
-            '08:00 - 09:00',
-            '09:00 - 10:00',
-            '10:00 - 11:00',
-            '11:00 - 12:00',
-            '12:00 - 13:00',
-            '13:00 - 14:00',
-            '14:00 - 15:00',
-            '15:00 - 16:00',
-            '16:00 - 17:00',
-            '17:00 - 18:00',
-            '18:00 - 19:00',
-            '19:00 - 20:00',
-            '20:00 - 21:00',
-            '21:00 - 22:00',
-            '22:00 - 23:00',
-            '23:00 - 00:00'
+            '00:00 - 01:00', '01:00 - 02:00', '02:00 - 03:00', '03:00 - 04:00',
+            '04:00 - 05:00', '05:00 - 06:00', '06:00 - 07:00', '07:00 - 08:00',
+            '08:00 - 09:00', '09:00 - 10:00', '10:00 - 11:00', '11:00 - 12:00',
+            '12:00 - 13:00', '13:00 - 14:00', '14:00 - 15:00', '15:00 - 16:00',
+            '16:00 - 17:00', '17:00 - 18:00', '18:00 - 19:00', '19:00 - 20:00',
+            '20:00 - 21:00', '21:00 - 22:00', '22:00 - 23:00', '23:00 - 00:00'
         ];
 
         const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
@@ -43,10 +25,17 @@
             '#795548', '#607D8B', '#3F51B5', '#8BC34A'
         ];
 
+
+
+
+
         // State
         let subjects = [];
         let editingSubjectId = null;
         let deleteSubjectId = null;
+
+
+
 
         // Load dữ liệu từ localStorage
         function loadData() {
@@ -54,7 +43,13 @@
             if (saved) {
                 subjects = JSON.parse(saved);
             }
+
+
+
         }
+
+
+
 
         // Lưu dữ liệu vào localStorage
         function saveData() {
@@ -105,17 +100,23 @@
         function findSubjectForSlot(day, timeSlot) {
             const [slotStart, slotEnd] = timeSlot.split(' - ').map(t => t.trim());
 
+            // chuyển HH:mm → phút
+            const toMinutes = (time) => {
+                const [h, m] = time.split(':').map(Number);
+                return h * 60 + m;
+            };
+
+            const slotStartMin = toMinutes(slotStart);
+            const slotEndMin = toMinutes(slotEnd);
+
             return subjects.find(subject => {
                 if (subject.day !== day) return false;
 
-                const subjectStart = subject.startTime;
-                const subjectEnd = subject.endTime;
+                const subjectStartMin = toMinutes(subject.startTime);
 
-                return (
-                    (subjectStart >= slotStart && subjectStart < slotEnd) ||
-                    (subjectEnd > slotStart && subjectEnd <= slotEnd) ||
-                    (subjectStart <= slotStart && subjectEnd >= slotEnd)
-                );
+                // CHỈ render ở slot chứa GIỜ BẮT ĐẦU
+                return subjectStartMin >= slotStartMin &&
+                    subjectStartMin < slotEndMin;
             });
         }
 
@@ -222,16 +223,13 @@
             const startSelect = document.getElementById('startTime');
             const endSelect = document.getElementById('endTime');
 
-            const times = [
-                '00:00', '00:30', '01:00', '01,30', '02:00', '02:30',
-                '03:00', '03:30', '04:00', '04:30', '05:00',
-                '06:00', '06:30', '07:00', '07:30', '08:00', '08:30',
-                '09:00', '09:30', '10:00', '10:30', '11:00', '11:30',
-                '12:00', '12:30', '13:00', '13:30', '14:00', '14:30',
-                '15:00', '15:30', '16:00', '16:30', '17:00', '17:30',
-                '18:00', '18:30', '19:00', '19:30', '20:00', '20:30',
-                '21:00', '21:30', '22:00', '22:30', '23:00', '23:30'
-            ];
+            // Tạo tất cả các mốc 30 phút trong ngày
+            const times = [];
+            for (let h = 0; h < 24; h++) {
+                times.push(`${h.toString().padStart(2, '0')}:00`);
+                times.push(`${h.toString().padStart(2, '0')}:30`);
+            }
+            times.push('00:00'); // Thêm 00:00 ngày hôm sau
 
             times.forEach(time => {
                 const option1 = document.createElement('option');
